@@ -1,1 +1,0 @@
-run_id,protocol,model,seed,data_manifest_hash,split_hash,code_version,config_path,pretraining_source,checkpoint_selection_rule,validation_metric,test_status,runtime_seconds,peak_vram_mb,notes

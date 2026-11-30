@@ -1,6 +1,6 @@
 # Siamese earthquake assessment experiments
 
-`siamese_model.py` shares a five-scale encoder across the pre-event and post-event images. At each scale it projects the concatenated post-event features and absolute feature differences before decoding. `run_siamese.py` compares post-only, early fusion and Siamese using identical split membership, update budgets and task losses. The original trainer and baseline checkpoint format are unchanged.
+`siamese_model.py` shares a five-scale encoder across the pre-event and post-event images. At each scale it projects the concatenated post-event features and absolute feature differences before decoding. `run_siamese.py` compares post-only, early fusion and Siamese using identical split membership, update budgets and task losses.
 
 ## Reproduce the small CPU runs
 

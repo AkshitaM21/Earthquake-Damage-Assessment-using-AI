@@ -1,2 +1,0 @@
--r requirements-preprocess.txt
-tifffile==2026.3.3
