@@ -1,0 +1,5 @@
+# Versions available for the synthetic checks on this machine; no ML packages.
+numpy==1.26.3
+Pillow==12.1.1
+shapely==2.1.2
+tifffile==2026.3.3

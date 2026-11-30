@@ -1,0 +1,22 @@
+{
+  "status": "complete",
+  "test_images_loaded": 0,
+  "epochs_requested": 20,
+  "purpose": "Preliminary YOLO detector; not full pipeline validation",
+  "manifest_sha256": "23574cbd71d0fe7a287dadf8dcd30f243c4c24d179d5335089e44a658b8dd07c",
+  "torch": "2.5.1+cu121",
+  "ultralytics": "8.4.177",
+  "gpu": "NVIDIA GeForce RTX 2050",
+  "initial_weights_sha256": "0ebbc80d4a7680d14987a577cd21342b65ecfd94632bd9a8da63ae6417644ee1",
+  "initial_weights_source": "https://github.com/ultralytics/assets/releases/download/v8.3.0/yolo11n.pt",
+  "epochs_completed": 20,
+  "elapsed_seconds": 2185.586630821228,
+  "checkpoint_sha256": "f875922b8450c34832091f986bbed7f8daae509922fe197107e2aefe26422393",
+  "validation_metrics": {
+    "metrics/precision(B)": 0.39210925186794954,
+    "metrics/recall(B)": 0.22217640328200908,
+    "metrics/mAP50(B)": 0.16191258076883172,
+    "metrics/mAP50-95(B)": 0.06853836980937848,
+    "fitness": 0.06853836980937848
+  }
+}

@@ -1,0 +1,52 @@
+# Python environments, caches, tooling
+.venv/
+.venv-*/
+venv/
+env/
+ENV/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage*
+htmlcov/
+*.egg-info/
+build/
+dist/
+# Data and local runs
+/data/
+/outputs/
+/checkpoints/
+*.pt
+*.pth
+*.onnx
+*.engine
+!/models/**/*.pt
+# Archives and temporary files
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.part-*
+*.log
+*.tmp
+*.temp
+*.pid
+~$*
+# Local settings
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+.codex/
+.agents/
+.aws/
+# Credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials.json
+token.json

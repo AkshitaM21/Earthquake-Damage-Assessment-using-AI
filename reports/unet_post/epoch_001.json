@@ -1,0 +1,122 @@
+{
+  "epoch": 1,
+  "training": {
+    "microbatches": 33536,
+    "supervised_microbatches": 32416,
+    "ignored_microbatches": 1120,
+    "optimizer_updates": 4050,
+    "amp_overflow_skipped_updates": 2,
+    "mean_supervised_microbatch_loss": 1.613974371772898
+  },
+  "validation": {
+    "kind": "custom_pixel_diagnostics_not_official_or_instance_metrics",
+    "class_order": [
+      "background",
+      "no_damage",
+      "minor",
+      "major",
+      "destroyed"
+    ],
+    "damage_confusion_truth_rows": [
+      [
+        508480566,
+        9540318,
+        0,
+        0,
+        2
+      ],
+      [
+        10439492,
+        4433437,
+        0,
+        0,
+        0
+      ],
+      [
+        241338,
+        245917,
+        0,
+        0,
+        0
+      ],
+      [
+        612891,
+        665670,
+        0,
+        0,
+        0
+      ],
+      [
+        4098606,
+        269171,
+        0,
+        0,
+        0
+      ]
+    ],
+    "damage_per_class": [
+      {
+        "support_pixels": 518020886,
+        "predicted_pixels": 523872893,
+        "precision": 0.9706182029922285,
+        "recall": 0.9815831363988672,
+        "f1": 0.9760698763131783,
+        "iou": 0.9532582875857633
+      },
+      {
+        "support_pixels": 14872929,
+        "predicted_pixels": 15154513,
+        "precision": 0.2925489588481002,
+        "recall": 0.298087686695741,
+        "f1": 0.29529235290838296,
+        "iou": 0.17322169781556268
+      },
+      {
+        "support_pixels": 487255,
+        "predicted_pixels": 0,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "iou": 0.0
+      },
+      {
+        "support_pixels": 1278561,
+        "predicted_pixels": 0,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "iou": 0.0
+      },
+      {
+        "support_pixels": 4367777,
+        "predicted_pixels": 2,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "iou": 0.0
+      }
+    ],
+    "damage_macro_f1_four_classes": 0.07382308822709574,
+    "localization_confusion_truth_rows": [
+      [
+        508480566,
+        9540320
+      ],
+      [
+        15553707,
+        5663978
+      ]
+    ],
+    "localization_building": {
+      "support_pixels": 21217685,
+      "predicted_pixels": 15204298,
+      "precision": 0.3725247952914367,
+      "recall": 0.2669460876622497,
+      "f1": 0.3110197487050609,
+      "iou": 0.18414646853721495
+    },
+    "parents_scored": 540
+  },
+  "elapsed_seconds": 6424.382696899993,
+  "best_score": 0.07382308822709574
+}

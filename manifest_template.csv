@@ -1,0 +1,1 @@
+pair_id,event_id,hazard_type,source_release,original_split,pre_path,post_path,pre_label_path,post_label_path,pre_sha256,post_sha256,width,height,channels,pre_date,post_date,crs,gsd,geographic_group_id,duplicate_group_id,n_no_damage,n_minor,n_major,n_destroyed,n_unclassified,quality_flags,cleaning_status
