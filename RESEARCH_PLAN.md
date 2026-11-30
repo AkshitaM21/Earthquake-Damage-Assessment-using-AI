@@ -1,6 +1,12 @@
 # Earthquake building-damage research implementation plan
 
-Prepared 11 October 2026; status updated 13 October 2026. Full selected-subset extraction, preprocessing and split freeze completed in `data/processed/xbd_v1`. Ready counts: 2,096 train, 540 validation, 171 target test; 64 pairs remain explicitly quarantined for annotation problems, including 22 of the original 193 test members. Report this reduced evaluable target coverage and consult the dataset README and independent verification report. Model setup has passed synthetic CPU checks; no training updates or real-image model predictions have run. Hardware: GeForce RTX 2050, VRAM confirmed as 4096 MiB on 12 October 2026; paper deadline remains unconfirmed. This is a plan for research, not a claim of achieved performance.
+Prepared 11 October 2026. The development pilots are complete. See the
+[repository README](README.md#measured-results) for the measured U-Net, YOLO,
+and fusion results. The reserved Mexico earthquake split remains unevaluated.
+The frozen split contains 2,096 training, 540 validation, and 171 earthquake
+test pairs. Annotation checks quarantined 64 pairs, including 22 of the 193
+original earthquake test pairs. Report this reduced coverage in the final
+evaluation.
 
 ## 1. Scope and research question
 
@@ -145,4 +151,10 @@ Tentative effort, contingent on deadline, access and the GPU pilot:
 
 If time is short, reduce model variants, not the integrity of splits and evaluation. Deliver dataset flowchart, class counts, architecture description, reproducible configuration files, run ledger, predictions, result tables, uncertainty intervals, representative successes/failures, and explicit limitations. Raw-data redistribution depends on its terms.
 
-Patch indexes, loaders, model setup and the training runner are implemented. Ten model tests, five runner tests, and four RTX 2050 synthetic optimizer/memory cases passed; see MODEL_README.md and TRAINING_README.md. Synthetic optimizer updates were discarded; no satellite-data training or real-image predictions have occurred. The fixed initial checkpoint-selection rule is maximum validation four-severity pixel macro F1 at threshold 0.5, with earliest checkpoint retained on ties. This development rule is distinct from the paper's final building-level endpoint. Immediate next action: development training pilots, followed by the predeclared baseline experiments. Object-level evaluation and official scorer compatibility are still outstanding. Preserve quarantined membership records and report reduced evaluable test coverage. No measured performance result should appear in the abstract until that result exists and its evaluation conditions are recorded.
+The patch indexes, loaders, model, and training runner supported the completed
+development pilots. The initial U-Net checkpoint selection used maximum
+validation four-class severity pixel macro F1 at a localization threshold of
+0.5, keeping the earliest checkpoint on ties. The development fusion comparison
+used bounding-box mAP. Before opening the earthquake test split, finalize the
+building-level scoring and uncertainty protocol on development data. Preserve
+quarantined membership records for the final coverage report.

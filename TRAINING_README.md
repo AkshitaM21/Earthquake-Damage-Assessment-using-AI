@@ -1,12 +1,10 @@
 # Training runner and GPU readiness
 
-Current update: the authorized real-data one-epoch pilots are now underway,
-post-only followed by paired. See `outputs/pilot_pair_v1/runs.json` and the
-per-run `status.json` for their actual state. `run_pilots.py` runs them sequentially
-and saves console logs. `summarize_pilots.py --watch` is running separately to
-write `outputs/pilot_pair_v1/RESULTS.md` after completion or a recorded failure.
-Do not rerun either pilot into its existing directory. The GPU-readiness account
-below describes the completed synthetic stage before these launches.
+The one-epoch post-only and paired U-Net pilots are complete. The published
+checkpoints are under `models/`, and the recorded results are linked from the
+[repository README](README.md#measured-results). Use a fresh output directory
+when repeating a completed pilot. The GPU checks below preceded the real-data
+runs.
 
 The runner is implemented and has passed synthetic correctness tests. The RTX
 2050 has completed synthetic optimizer/memory checks. No real imagery has been
@@ -133,7 +131,6 @@ python -m unittest discover -s tests -p test_training_runner.py -v
 python check_gpu_training.py --out outputs/gpu_training_check_v2
 ```
 
-Remaining work: run and assess development pilots, execute the predeclared
-baseline experiments, implement building-level evaluation and uncertainty, then
-perform the frozen test comparison and write the measured results. No accuracy
-percentage or improvement is known yet.
+The next experiments should compare the post-only and paired U-Nets with equal
+training budgets and use development validation for model selection. Verify the
+final evaluation protocol before running the reserved Mexico earthquake test.

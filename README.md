@@ -1,8 +1,32 @@
-# Earthquake Damage Assessment using AI
+# Earthquake Damage Assessment Using AI
 
-Research code for satellite building-damage segmentation, detection, and an exploratory U-Net/YOLO combination. Trained checkpoints and measured development results are included so work can continue on another machine.
+This research project uses paired satellite imagery to study two post-earthquake assessment tasks: assigning visible building damage categories and screening roads and utility corridors for signs of ground disturbance. A shared-weight Siamese encoder compares the two dates at multiple scales. The experiment runner compares it with post-event-only and early-fusion U-Nets under the same training budget.
 
-**Research status:** preliminary. Independent earthquake evaluation remains pending. The tested fusion rule performed worse than YOLO alone; these models are not suitable for disaster-response decisions.
+## Reproduce the Siamese experiments
+
+From the repository root, install the tested CPU environment and run the two small experiments:
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install torch==2.15.0 --index-url https://download.pytorch.org/whl/cpu
+.\.venv\Scripts\python.exe -m pip install -r requirements-siamese.txt
+.\.venv\Scripts\python.exe run_siamese.py --task building --synthetic --epochs 8 --out outputs/siamese_building
+.\.venv\Scripts\python.exe run_siamese.py --task corridor --synthetic --epochs 8 --review-budget 6 --out outputs/siamese_corridor
+```
+
+The recorded runs use Python 3.13 and PyTorch 2.15.0 on CPU. Each arm trained on 32 synthetic examples for eight epochs and evaluated 16 separate examples. Each run writes model weights plus a JSON report.
+
+| Model | Building footprints with correct severity, out of 16 | Affected corridors retrieved, budget of 6 |
+| --- | ---: | ---: |
+| Post-event only | 0 | 5 |
+| Early fusion | 4 | 3 |
+| Siamese | 0 | 5 |
+
+The [building report](reports/siamese_building_fixture.json) and [corridor report](reports/siamese_corridor_fixture.json) contain the full metrics and training losses. These results describe controlled synthetic examples. Real-earthquake validation is the next research milestone. See the [Siamese guide](SIAMESE_README.md) for prepared xBD inputs, the corridor archive format and the mapping between reports and manuscript results.
+
+## Earlier development experiments
+
+The sections below document the existing xBD U-Net and YOLO experiments. Their checkpoints, settings and development-validation results are preserved for reproducibility.
 
 ## Repository layout
 
@@ -93,6 +117,8 @@ Historical scripts point to `outputs/...` checkpoints. To reconstruct those arti
 Detection results use 100 development validation images. U-Net severity pixel macro F1 was 0.0738 (post-only) and 0.0731 (paired), with zero recall for the damaged classes. Pixel F1 and bounding-box mAP are not interchangeable. Validation was used for checkpoint selection, not independent testing. See `reports/` for exact measured values and `manuscripts/` for the paper.
 
 ## Documentation
+
+- [Siamese building damage and corridor experiments](SIAMESE_README.md)
 
 - [Preprocessing and historical commands](docs/WORKSPACE_HISTORY.md) — original local workflow; links to excluded outputs require local artifacts.
 - [Model architecture](MODEL_README.md)

@@ -1,6 +1,7 @@
 # Python environments, caches, tooling
 .venv/
 .venv-*/
+.siamese-venv/
 venv/
 env/
 ENV/

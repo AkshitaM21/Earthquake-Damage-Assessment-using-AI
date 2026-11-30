@@ -1,0 +1,82 @@
+{
+  "dataset": "synthetic_procedural_fixture",
+  "task": "corridor",
+  "seed": 2026,
+  "epochs": 8,
+  "training_examples": 32,
+  "learning_rate": 0.003,
+  "training_batch_size": 4,
+  "device": "cpu",
+  "torch": "2.15.0+cpu",
+  "models": {
+    "post_only": {
+      "parameters": 123408,
+      "epoch_loss": [
+        1.238915279507637,
+        1.1677080392837524,
+        1.1148967444896698,
+        1.0624472722411156,
+        1.0121793001890182,
+        0.9622549638152122,
+        0.9119528457522392,
+        0.8619502037763596
+      ],
+      "validation": {
+        "segments": 16,
+        "verified_positive": 12,
+        "review_budget": 6,
+        "reviewed": 6,
+        "true_positive": 5,
+        "false_alerts": 1,
+        "abstained": 0,
+        "recall_at_budget": 0.4166666666666667
+      }
+    },
+    "early_fusion": {
+      "parameters": 123516,
+      "epoch_loss": [
+        1.5995757281780243,
+        1.4950844496488571,
+        1.3992361575365067,
+        1.3150453865528107,
+        1.2285965532064438,
+        1.14901801943779,
+        1.0716333240270615,
+        0.9966881945729256
+      ],
+      "validation": {
+        "segments": 16,
+        "verified_positive": 12,
+        "review_budget": 6,
+        "reviewed": 6,
+        "true_positive": 3,
+        "false_alerts": 3,
+        "abstained": 3,
+        "recall_at_budget": 0.25
+      }
+    },
+    "siamese": {
+      "parameters": 134568,
+      "epoch_loss": [
+        1.1317037492990494,
+        1.06050543487072,
+        1.0039119496941566,
+        0.9509932026267052,
+        0.8938497602939606,
+        0.8393890261650085,
+        0.7838325053453445,
+        0.7286397144198418
+      ],
+      "validation": {
+        "segments": 16,
+        "verified_positive": 12,
+        "review_budget": 6,
+        "reviewed": 6,
+        "true_positive": 5,
+        "false_alerts": 1,
+        "abstained": 0,
+        "recall_at_budget": 0.4166666666666667
+      }
+    }
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "dataset": "synthetic_procedural_fixture",
+  "task": "building",
+  "seed": 2026,
+  "epochs": 8,
+  "training_examples": 32,
+  "learning_rate": 0.003,
+  "training_batch_size": 4,
+  "device": "cpu",
+  "torch": "2.15.0+cpu",
+  "models": {
+    "post_only": {
+      "parameters": 123413,
+      "epoch_loss": [
+        3.0598410069942474,
+        2.8364356458187103,
+        2.7408094704151154,
+        2.6630422472953796,
+        2.591796785593033,
+        2.524893969297409,
+        2.4629380106925964,
+        2.409663438796997
+      ],
+      "validation": {
+        "scenes": 16,
+        "localization_f1": 0.1552433845148644,
+        "severity_macro_f1": 0.12877358245356788,
+        "reference_components": 16,
+        "predicted_components": 76,
+        "matched_components": 0,
+        "class_correct_components": 0
+      }
+    },
+    "early_fusion": {
+      "parameters": 123521,
+      "epoch_loss": [
+        2.7100077867507935,
+        2.5188838839530945,
+        2.3651610910892487,
+        2.2738597095012665,
+        2.2158027589321136,
+        2.166704833507538,
+        2.104610502719879,
+        2.0446063578128815
+      ],
+      "validation": {
+        "scenes": 16,
+        "localization_f1": 0.5636604774535809,
+        "severity_macro_f1": 0.22463855957377876,
+        "reference_components": 16,
+        "predicted_components": 52,
+        "matched_components": 8,
+        "class_correct_components": 4
+      }
+    },
+    "siamese": {
+      "parameters": 134573,
+      "epoch_loss": [
+        3.0579424798488617,
+        2.8357768058776855,
+        2.7228862643241882,
+        2.6410640478134155,
+        2.5623602271080017,
+        2.525118201971054,
+        2.4018912315368652,
+        2.3233097195625305
+      ],
+      "validation": {
+        "scenes": 16,
+        "localization_f1": 0.15060776756596503,
+        "severity_macro_f1": 0.3309637734960632,
+        "reference_components": 16,
+        "predicted_components": 16,
+        "matched_components": 0,
+        "class_correct_components": 0
+      }
+    }
+  }
+}
